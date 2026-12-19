@@ -8,10 +8,15 @@ Nome na Chrome Web Store: **Zap Dump — exporte e transcreva conversas do Whats
 
 ## Instalar
 
-1. Abra `chrome://extensions`.
-2. Ligue o **Modo do desenvolvedor**.
-3. Clique em **Carregar sem compactação** e escolha esta pasta.
-4. Recarregue o WhatsApp Web.
+**[⬇ Baixar o Zap Dump](https://github.com/Yg0rAndrade/whatsapp-for-vibecoders/releases/latest/download/zapdump.zip)**
+
+1. Baixe o arquivo acima e extraia o `.zip` numa pasta que você não vá apagar (o Chrome usa a extensão a partir dela).
+2. Abra `chrome://extensions`.
+3. Ligue o **Modo do desenvolvedor**, no canto superior direito.
+4. Clique em **Carregar sem compactação** e escolha a pasta extraída, a que tem o arquivo `manifest.json`.
+5. Recarregue o WhatsApp Web.
+
+Instalada assim, a extensão não se atualiza sozinha: para atualizar, baixe a versão nova em [Releases](https://github.com/Yg0rAndrade/whatsapp-for-vibecoders/releases), troque os arquivos da pasta e clique em recarregar em `chrome://extensions`.
 
 ## Usar
 
