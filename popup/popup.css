@@ -1,0 +1,301 @@
+/* Menu da extensão — mesmas cores do WhatsApp Web atual (claro e escuro). */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --card: #f7f5f3;
+  --text: #0a0a0a;
+  --muted: #5f6368;
+  --line: rgba(0, 0, 0, 0.1);
+  --hover: rgba(0, 0, 0, 0.05);
+  --press: rgba(0, 0, 0, 0.1);
+  --green: #1daa61;
+  --green-text: #15603e;
+  --track: #c7c9ca;
+  --red: #d42e3a;
+  --amber: #c27c0e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161717;
+    --card: #1d1f1f;
+    --text: #fafafa;
+    --muted: rgba(255, 255, 255, 0.6);
+    --line: rgba(255, 255, 255, 0.1);
+    --hover: rgba(255, 255, 255, 0.08);
+    --press: rgba(255, 255, 255, 0.14);
+    --green: #21c063;
+    --green-text: #21c063;
+    --track: #424445;
+    --red: #ff6b6b;
+    --amber: #f0b44c;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  width: 440px;
+  margin: 0;
+  padding: 10px 16px 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.4 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* topo */
+.top { display: flex; align-items: center; gap: 10px; }
+.logo { flex: none; display: block; }
+h1 { flex: 1; min-width: 0; margin: 0; font-size: 18px; font-weight: 600; text-wrap: balance; }
+.ver { flex: none; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+
+/* botões */
+.primary {
+  width: 100%;
+  height: 46px;
+  margin-top: 14px;
+  font-size: 16px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--green);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.primary:hover { filter: brightness(0.94); }
+.primary:active { filter: brightness(0.86); }
+.secondary {
+  flex: none;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--green-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.secondary:hover { background: var(--hover); }
+.secondary:active { background: var(--press); }
+.secondary:disabled { cursor: progress; opacity: 0.6; }
+.link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--green-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.link:hover { text-decoration: underline; }
+.link:active { opacity: 0.7; }
+.link.small { font-size: 14.5px; }
+.link.danger { color: var(--muted); }
+.link.danger:hover { color: var(--red); }
+:is(.primary, .secondary, .link, .switch input):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.hint { margin: 10px 2px 0; color: var(--muted); font-size: 13px; }
+
+.hint-box { margin: 10px 0 4px; padding: 10px 12px; border: 1px solid var(--green); border-radius: 12px; background: color-mix(in srgb, var(--green) 10%, transparent); font-size: 14px; }
+.hint-box b { font-weight: 600; }
+.hint-box p { margin: 2px 0 8px; }
+.hint-box div { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+
+/* rodapé */
+.foot { display: flex; justify-content: space-between; gap: 12px; margin: 9px 2px 0; padding-top: 7px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+
+/* cartões */
+.card { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--card); }
+.card h2 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+  color: var(--green-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+.note { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+#limitNote { cursor: help; }
+.note b { color: var(--text); font-weight: 500; }
+
+/* interruptor no estilo do WhatsApp */
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+.what { flex: 1; display: grid; min-width: 0; }
+.what b { font-size: 15px; font-weight: 500; }
+.what small { color: var(--muted); font-size: 13.5px; }
+.switch input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  border-radius: 12px;
+  background: var(--track);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+.switch input:checked { background: var(--green); }
+.switch input:checked::after { transform: translateX(20px); }
+.switch input:disabled { opacity: 0.45; cursor: default; }
+.switch:has(input:disabled) > span { color: var(--muted); }
+
+/* chave */
+.key-row { display: flex; gap: 8px; margin-top: 10px; }
+.key-row input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+.key-row input:focus-visible { outline: 2px solid var(--green); outline-offset: 0; border-color: transparent; }
+.setup-links { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.lang { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 15px; }
+.lang select { height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; }
+.lang select:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.key-saved {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.key-saved > span { flex: 1; min-width: 0; }
+.key-saved code { font: 14px ui-monospace, Consolas, monospace; color: var(--text); }
+
+/* cota */
+.meter { margin-top: 16px; }
+.meter-top, .month { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+:is(.meter-top, .month) b { margin-left: auto; text-align: right; }
+.meter-top b, .month b { color: var(--text); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { height: 10px; margin-top: 8px; border-radius: 5px; background: var(--track); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--green); transform-origin: left; transform: scaleX(0); transition: transform 0.3s ease; }
+.bar[data-level="warn"] i { background: var(--amber); }
+.bar[data-level="full"] i { background: var(--red); }
+.month { margin: 16px 0 0; }
+
+.status { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.status:empty { display: none; }
+.status[data-ok="true"] { color: var(--green-text); }
+.status[data-ok="false"] { color: var(--red); }
+
+/* outros jeitos: um cartão por jeito, com o ícone que aparece no WhatsApp */
+.ico { flex: none; display: grid; }
+.ico svg { display: block; overflow: visible; transition: transform 0.25s cubic-bezier(0.34, 1.7, 0.6, 1); }
+:is(.switch, .ways li):hover .ico svg { transform: scale(1.12) rotate(-5deg); }
+.ways { margin-top: 10px; }
+.ways h2 { margin: 0 2px 6px; font-size: 15px; font-weight: 600; }
+.ways ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ways li { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 8px 8px 7px; border-radius: 14px; background: var(--card); text-align: center; }
+.ways b { margin-top: 4px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.ways p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .switch input, .switch input::after, .bar i, .ico svg { transition: none; }
+}
+
+/* abas: Exportar · Transcrição · Registro (o menu não precisa rolar) */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 9px -4px 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--card);
+}
+.tabs button {
+  flex: 1;
+  position: relative;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.tabs button:hover { color: var(--text); background: var(--hover); }
+.tabs button[aria-selected="true"] { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green-text); }
+.tabs button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.dot {
+  display: inline-block;
+  margin: 0 0 6px 4px;
+  vertical-align: middle;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.page { min-height: 340px; }
+.page > .primary:first-child { margin-top: 12px; }
+.card.first { margin-top: 12px; }
+.foot-note { margin: 14px 2px 0; color: var(--muted); font-size: 14px; }
+
+/* registro */
+.log-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.switch.small { gap: 10px; padding: 0; font-size: 14px; color: var(--muted); }
+.log-count { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.log-list {
+  height: 230px;
+  margin: 8px 0 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: var(--card);
+  list-style: none;
+  font: 12.5px/1.45 ui-monospace, Consolas, monospace;
+}
+.log-list:empty { display: none; }
+.log-list li { padding: 5px 10px; border-left: 3px solid transparent; }
+.log-list li + li { border-top: 1px solid var(--line); }
+.log-list li[data-level="erro"] { border-left-color: var(--red); }
+.log-list time { color: var(--muted); }
+.log-list .area { color: var(--green-text); }
+.log-list li[data-level="erro"] .msg { color: var(--red); }
+.log-list .data { display: block; color: var(--muted); word-break: break-all; }
+.log-empty { min-height: 230px; margin-top: 8px; padding: 12px; border-radius: 12px; background: var(--card); }
+.log-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }

@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Conversa FICTÍCIA com a mesma estrutura de página que a extensão lê no WhatsApp Web.
+     Serve para testar a extensão e para as capturas da loja, sem expor conversa de ninguém. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><title>WhatsApp (simulação)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;font:14.2px/19px "Segoe UI",system-ui,sans-serif;overflow:hidden;background:var(--WDS-surface-default);color:var(--WDS-content-default);
+--WDS-surface-default:#fff;--WDS-surface-elevated-default:#fff;--WDS-content-default:#0a0a0a;--WDS-content-deemphasized:#636261;--WDS-lines-outline-deemphasized:#d6d3cf;--WDS-lines-divider:#eceae7;--WDS-content-action-emphasized:#1b8755;--WDS-surface-highlight:#f4f2ef;--WDS-components-profile-photo-surface-green:#dcf7e3;--wall:#f5f1eb;--in:#fff;--out:#d9fdd3}
+body.dark{--WDS-surface-default:#161717;--WDS-surface-elevated-default:#1d1f1f;--WDS-content-default:#fafafa;--WDS-content-deemphasized:rgba(255,255,255,.6);--WDS-lines-outline-deemphasized:rgba(255,255,255,.1);--WDS-lines-divider:rgba(255,255,255,.1);--WDS-content-action-emphasized:#21c063;--WDS-surface-highlight:rgba(255,255,255,.1);--WDS-components-profile-photo-surface-green:#103529;--wall:#161717;--in:#242626;--out:#144d37}
+#side{width:330px;flex:none;border-right:1px solid var(--WDS-lines-divider);padding:16px 12px}
+#side h2{margin:0 8px 14px;font-size:21px}.q{height:38px;border-radius:19px;background:var(--WDS-surface-highlight);padding:9px 16px;color:var(--WDS-content-deemphasized);margin-bottom:12px}
+.c{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px}.c.on{background:var(--WDS-surface-highlight)}.c div{min-width:0;flex:1}.c b{font-weight:500;font-size:15.5px;display:block}.c p{margin:2px 0 0;color:var(--WDS-content-deemphasized);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:600;font-size:16px}
+#main{flex:1;min-width:0;display:flex;flex-direction:column}
+#main header{display:flex;align-items:center;gap:13px;height:64px;padding:0 18px;border-bottom:1px solid var(--WDS-lines-divider)}#main header .av{width:40px;height:40px}
+#main header .t{flex:1;min-width:0}#main header b{display:block;font-weight:500;font-size:16px}#main header small{color:var(--WDS-content-deemphasized);font-size:13px}
+*{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.4) transparent}
+.sc{flex:1;overflow-y:auto;background:var(--wall);padding:10px 5%}
+.sep{display:flex;justify-content:center;margin:12px 0}.sep span{background:var(--in);padding:6px 12px;border-radius:7.5px;font-size:12.5px;color:var(--WDS-content-deemphasized);box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.row{display:flex;margin:3px 0;align-items:center}.row.me{justify-content:flex-end}
+.b{position:relative;max-width:62%;min-width:110px;padding:6px 9px 8px;border-radius:7.5px;background:var(--in);box-shadow:0 1px .5px rgba(11,20,26,.13)}.me .b{background:var(--out)}
+.au{font-size:12.8px;font-weight:500;display:block;margin-bottom:2px}.m{float:right;margin:5px 0 -5px 12px;font-size:11px;color:var(--WDS-content-deemphasized)}
+.b img.ph{display:block;border-radius:6px;width:300px;margin-bottom:4px}
+.aud{display:flex;align-items:center;gap:12px;width:300px;padding:4px 2px}.aud button,.pend button{border:0;background:none;color:inherit;font-size:20px;cursor:pointer}.wave{flex:1;height:26px;background:repeating-linear-gradient(90deg,var(--WDS-content-deemphasized) 0 2px,transparent 2px 5px);opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 26' preserveAspectRatio='none'%3E%3Cpath d='M0 11 8 6 14 10 22 2 30 9 38 5 46 11 54 3 62 8 70 1 78 10 86 6 94 10 100 11V15L94 16 86 20 78 16 70 25 62 18 54 23 46 15 38 21 30 17 22 24 14 16 8 20 0 15Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.doc{display:flex;gap:10px;align-items:center;width:280px;padding:10px;border-radius:6px;background:rgba(0,0,0,.05)}.pdf{background:#e5484d;color:#fff;font-size:10px;font-weight:700;padding:9px 5px;border-radius:4px}
+.pend{width:300px;height:150px;border-radius:6px;background:linear-gradient(135deg,#9fb8ad,#64827a);display:grid;place-items:center;margin-bottom:4px}.pend button{background:rgba(0,0,0,.5);color:#fff;padding:8px 14px;border-radius:20px;font-size:13px}
+.foot{height:62px;display:flex;align-items:center;padding:0 18px;background:var(--wall)}.foot div{flex:1;height:44px;border-radius:24px;background:var(--in);padding:12px 20px;color:var(--WDS-content-deemphasized)}
+.older{display:flex;justify-content:center;margin:8px}.older button{border:0;border-radius:8px;padding:8px 14px;background:var(--in);color:var(--WDS-content-action-emphasized);font:inherit}
+</style></head>
+<body>
+<div id="side"><h2>Conversas</h2><div class="q">Pesquisar ou começar uma nova conversa</div><div id="chats"></div></div>
+<div id="main"><header><div class="av" style="background:#2f8f6b">HA</div><div class="t"><b><span dir="auto" id="nome">Horta App (time)</span></b><small>Caio, Marina, Téo, você</small></div><div style="display:flex;gap:18px;color:var(--WDS-content-deemphasized)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></div></header>
+<div class="sc"><div data-tab="8" id="list"></div></div><div class="foot"><div>Digite uma mensagem</div></div></div>
+<script>
+const cfg = { start: "end", older: false, enquete: false, ...(window.MOCK || {}) };
+if (cfg.dark) document.body.classList.add("dark");
+const p = (n) => String(n).padStart(2, "0");
+const day = (ago) => { const d = new Date(); d.setDate(d.getDate() - ago); return d; };
+const dm = (d) => `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`;
+const COR = { Marina: "#b4457a", Caio: "#1f7aec", "Téo": "#c2611f" };
+let seq = 0;
+const M = [];
+const add = (ago, time, who, o) => M.push({ ago, time, who, id: `3EB0${p(++seq)}FAKE`, ...(typeof o === "string" ? { text: o } : o) });
+// enchimento de dias antigos
+for (let a = 9; a >= 3; a--) for (let i = 0; i < 14; i++) add(a, `${p(9 + (i >> 1))}:${p((i * 7) % 60)}`, ["Marina", "Caio", "Téo", null][i % 4], `Ajuste ${10 - a}.${i + 1} do protótipo revisado.`);
+add(1, "16:20", "Marina", "Terminei o fluxo de cadastro das hortas. Falta só a tela vazia.");
+add(1, "16:24", null, "Boa! Amanhã eu ligo no banco e a gente testa com dados de verdade.");
+add(1, "17:02", "Téo", { doc: "requisitos-horta.pdf", text: "" });
+add(0, "09:12", "Marina", { photo: 1, text: "Nova tela de irrigação, o que acham?" });
+add(0, "09:15", "Caio", { audio: "0:24", text: "" });
+add(0, "09:18", null, "Gostei do gráfico. Dá para mostrar a previsão de chuva junto?");
+add(0, "09:21", "Téo", "Dá sim. Se chover mais de 5 mm, a rega do dia é pulada.");
+add(0, "09:26", "Marina", { audio: "0:41", text: "" });
+add(0, "09:30", null, "Fechado. Vou passar essa conversa para a IA e já sai o primeiro código.");
+if (cfg.enquete) add(0, "09:31", "Caio", { poll: ["Segunda", "Terça"], text: "Quando lançamos?" });
+if (cfg.video) add(0, "09:31", "Caio", { doc: "demonstracao.mp4", mime: "video/mp4", text: "" });
+if (cfg.perdida) add(0, "09:32", "Caio", { pend: 1, lost: cfg.perdida, text: "" });
+
+const canvasPhoto = () => new Promise((r) => {
+  const c = document.createElement("canvas"); c.width = 900; c.height = 560; const x = c.getContext("2d");
+  x.fillStyle = "#eaf4ec"; x.fillRect(0, 0, 900, 560);
+  x.fillStyle = "#1e5c45"; x.font = "600 40px Segoe UI"; x.fillText("Irrigação de hoje", 48, 80);
+  x.fillStyle = "#5d7d70"; x.font = "26px Segoe UI"; x.fillText("Canteiro 2 · alface e rúcula", 48, 122);
+  [150, 210, 120, 260, 190, 300, 230].forEach((h, i) => { x.fillStyle = i === 5 ? "#2f8f6b" : "#a9d5bd"; x.beginPath(); x.roundRect(60 + i * 115, 490 - h, 78, h, 12); x.fill(); x.fillStyle = "#5d7d70"; x.font = "24px Segoe UI"; x.fillText("DSTQQSS"[i], 88 + i * 115, 528); });
+  c.toBlob(r, "image/png");
+});
+const blobs = {};
+const fake = (type, n) => new Blob([new Uint8Array(n).fill(7)], { type });
+const esc = (s) => s.replace(/</g, "&lt;");
+function html(m) {
+  const d = dm(day(m.ago)), me = !m.who;
+  const pre = `[${m.time}, ${d}] ${m.who || "Você"}: `;
+  let body = "";
+  if (m.photo) body = `<img class="ph" src="${blobs[m.id]}">`;
+  if (m.pend) body = `<div class="pend"><button role="button" aria-label="Baixar" onclick="window.__cliquesNaBolha=(window.__cliquesNaBolha||0)+1"><span>99 KB</span></button></div>`;
+  if (m.audio) body = `<div class="aud"><button aria-label="Reproduzir mensagem de voz">▶</button><div class="wave" role="slider" aria-label="Mensagem de voz" aria-valuemax="${+m.audio.split(":")[1]}"></div><span>${m.audio}</span></div>`;
+  if (m.doc) body = `<div class="doc" role="button" data-testid="document-thumb" title='Baixar "${m.doc}"'><span class="pdf">PDF</span><span>${m.doc}<br><small>PDF</small></span></div>`;
+  if (m.poll) body = m.poll.map((o, i) => `<div role="checkbox" aria-checked="${i === 0}" style="padding:6px 0">○ ${o}</div>`).join("");
+  return `<div class="row ${me ? "me" : ""}" data-id="${me}_120363000000000000@g.us_${m.id}">${cfg.selecao ? `<div role="checkbox" aria-checked="false" style="width:22px;height:22px;border:2px solid #888;border-radius:4px;margin-right:12px"></div>` : ""}<div class="b" data-testid="msg-container"><span data-icon="tail-${me ? "out" : "in"}"></span>${me ? "" : `<span class="au" data-testid="author" style="color:${COR[m.who]}">${m.who}</span>`}${body}<div ${m.audio || m.doc || m.pend ? "" : `data-pre-plain-text="${pre}"`}>${m.text ? `<span class="selectable-text">${esc(m.text)}</span>` : ""}<span class="m" data-testid="msg-meta"><span>${m.time}</span></span></div></div></div>`;
+}
+let lo = 0, hi = 0;
+const list = document.getElementById("list"), sc = document.querySelector(".sc");
+function draw() {
+  let out = cfg.older && lo <= cfg.older ? `<div class="older"><button>Clique aqui para carregar mensagens mais antigas do seu celular.</button></div>` : "", cur = null;
+  for (const m of M.slice(lo, hi)) { if (m.ago !== cur) { cur = m.ago; out += `<div class="sep"><span>${cur === 0 ? "Hoje" : cur === 1 ? "Ontem" : dm(day(cur))}</span></div>`; } out += html(m); }
+  list.innerHTML = out;
+}
+var busy = false;
+sc.addEventListener("scroll", () => {
+  if (busy) return;
+  const floor = cfg.older || 0;
+  if (sc.scrollTop < 5 && lo > floor) { busy = true; setTimeout(() => { const h = sc.scrollHeight; lo = Math.max(floor, lo - 20); draw(); sc.scrollTop = sc.scrollHeight - h; busy = false; }, 250); }
+  else if (hi < M.length && sc.scrollTop + sc.clientHeight > sc.scrollHeight - 5) { busy = true; setTimeout(() => { hi = Math.min(M.length, hi + 20); draw(); busy = false; }, 250); }
+});
+document.getElementById("chats").innerHTML = [["HA", "#2f8f6b", "Horta App (time)", "Você: Fechado. Vou passar essa conversa…", 1], ["CA", "#1f7aec", "Caio", "Mando o contrato à tarde"], ["LE", "#b4457a", "Leitura de quinta", "Téo: capítulo 4 para amanhã"], ["PA", "#c2611f", "Padaria do bairro", "Seu pedido está pronto"], ["BI", "#7a5bd0", "Bike no parque", "Marina: sábado às 8?"]].map(([a, c, n, t, on]) => `<div class="c ${on ? "on" : ""}"><span class="av" style="background:${c}">${a}</span><div><b>${n}</b><p>${t}</p></div></div>`).join("");
+// Módulos internos que a extensão usa para pegar os arquivos.
+window.__models = [];
+window.require = (n) => { if (n === "WAWebCollections") return { Msg: { getModelsArray: () => window.__models } }; throw new Error("sem módulo " + n); };
+(async () => {
+  const photo = await canvasPhoto();
+  for (const m of M) {
+    if (m.photo) blobs[m.id] = URL.createObjectURL(photo);
+    const blob = m.photo ? photo : m.audio ? fake("audio/ogg", 90000) : m.doc ? fake(m.mime || "application/pdf", 240000) : null;
+    if (!blob && !m.lost) continue;
+    const model = { id: { id: m.id }, mediaKey: "k", filename: m.doc, mimetype: blob ? blob.type : "image/jpeg", type: m.audio ? "ptt" : m.doc ? "document" : "image", size: blob ? blob.size : 99000, mediaObject: { filehash: m.id }, mediaData: { mediaStage: "NEED_POKE" },
+      async downloadMedia() { await new Promise((r) => setTimeout(r, cfg.lento || 120)); if (m.lost) throw Object.assign(new Error("fim"), { name: "MediaNotFoundError" }); model.mediaObject.mediaBlob = blob; model.mediaData.mediaStage = "RESOLVED"; } };
+    window.__models.push(model);
+  }
+  if (cfg.start === "end") { hi = M.length; lo = Math.max(cfg.older || 0, hi - 30); draw(); sc.scrollTop = sc.scrollHeight; }
+  else { lo = 20; hi = 50; draw(); sc.scrollTop = 300; }
+  window.__pronto = true;
+})();
+</script></body></html>

@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img"><title>Zap Dump</title><defs><mask id="zt2m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="#fff"/><g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/><path d="M27 36Q34 43.5 41 36"/></g></mask></defs>
+<g class="wav-m-body"><rect width="64" height="64" fill="#111b21" mask="url(#zt2m)"/></g></svg>

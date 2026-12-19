@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Ferramentas de desenvolvimento (não vão para o pacote da extensão).",
+  "devDependencies": { "@resvg/resvg-js": "^2.6.2" }
+}

@@ -1,0 +1,802 @@
+/* Zap Dump — padrão visual do próprio WhatsApp Web (claro e escuro).
+   Fonte herdada do WhatsApp; cores, raios, sombras e chips iguais aos dele. Ver DESIGN.md. */
+
+#wav-bar, #wav-modal, #wav-menu, #wav-day, #wav-stage, #wav-done, #wav-toast, .wav-header-btn {
+  /* Cores do tema ATUAL do WhatsApp: ele publica a paleta em variáveis --WDS-*
+     no <body> (claro e escuro). Os valores depois da vírgula são só reserva. */
+  --wa-panel: var(--WDS-surface-elevated-default, #ffffff);
+  --wa-surface: var(--WDS-surface-default, #ffffff);
+  --wa-hover: var(--WDS-surface-highlight, rgba(11, 20, 26, 0.05));
+  --wa-text: var(--WDS-content-default, #111b21);
+  --wa-text-2: var(--WDS-content-default, #3b4a54);
+  --wa-muted: var(--WDS-content-deemphasized, #667781);
+  --wa-icon: var(--WDS-content-deemphasized, #54656f);
+  --wa-border: var(--WDS-lines-outline-deemphasized, #d1d7db);
+  --wa-divider: var(--WDS-lines-divider, #e9edef);
+  --wa-green: var(--WDS-content-action-emphasized, #1daa61);
+  --wa-green-dark: #15803d;
+  --wa-green-text: var(--WDS-content-action-emphasized, #15603e);
+  --wa-green-tint: var(--WDS-components-profile-photo-surface-green, #d9fdd3);
+  --wa-overlay: rgba(255, 255, 255, 0.8);
+  --wa-shadow: 0 2px 5px 0 rgba(11, 20, 26, 0.26), 0 2px 10px 0 rgba(11, 20, 26, 0.16);
+  --wa-shadow-sm: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  box-sizing: border-box;
+  font-family: inherit;
+  color: var(--wa-text);
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--wa-green);
+}
+/* tema escuro do WhatsApp: só reservas para quando as --WDS-* não existirem */
+:is(html.dark, body.dark, html[data-theme="dark"], body[data-theme="dark"]) :is(#wav-bar, #wav-modal, #wav-menu, #wav-day, #wav-stage, #wav-done, #wav-toast, .wav-header-btn) {
+  --wa-panel: var(--WDS-surface-elevated-default, #1d1f1f);
+  --wa-surface: var(--WDS-surface-default, #161717);
+  --wa-hover: var(--WDS-surface-highlight, rgba(255, 255, 255, 0.1));
+  --wa-text: var(--WDS-content-default, #fafafa);
+  --wa-text-2: var(--WDS-content-default, #fafafa);
+  --wa-muted: var(--WDS-content-deemphasized, rgba(255, 255, 255, 0.6));
+  --wa-icon: var(--WDS-content-deemphasized, rgba(255, 255, 255, 0.6));
+  --wa-border: var(--WDS-lines-outline-deemphasized, rgba(255, 255, 255, 0.1));
+  --wa-divider: var(--WDS-lines-divider, rgba(255, 255, 255, 0.1));
+  --wa-green: var(--WDS-content-action-emphasized, #21c063);
+  --wa-green-dark: #1daa61;
+  --wa-green-text: var(--WDS-content-action-emphasized, #21c063);
+  --wa-green-tint: var(--WDS-components-profile-photo-surface-green, #103529);
+  --wa-overlay: rgba(0, 0, 0, 0.6);
+  --wa-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.36), 0 2px 10px 0 rgba(0, 0, 0, 0.26);
+}
+#wav-bar *, #wav-modal *, #wav-menu *, #wav-stage *, #wav-done *, #wav-toast * { box-sizing: border-box; }
+.wav-ic { display: block; flex: none; }
+
+/* mascote da extensão (SVG animado pelo GSAP), sem círculo nem borda em volta */
+.wav-mascot { flex: none; display: inline-grid; place-items: center; }
+.wav-mascot svg { display: block; overflow: visible; }
+
+#wav-bar button:focus-visible, #wav-modal button:focus-visible, #wav-modal input:focus-visible,
+#wav-menu button:focus-visible, #wav-day:focus-visible, #wav-stage button:focus-visible, .wav-header-btn:focus-visible {
+  outline: 2px solid var(--wa-green);
+  outline-offset: 2px;
+}
+#wav-bar button, #wav-modal button, #wav-menu button, #wav-day, #wav-stage button, .wav-header-btn {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+/* botões no padrão do WhatsApp */
+.wav-primary {
+  height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--wa-green);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wav-primary:hover { background: #189a56; }
+.wav-secondary {
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--wa-border);
+  border-radius: 24px;
+  background: var(--wa-panel);
+  color: var(--wa-green-text);
+  font-size: 15.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.wav-secondary:hover { background: var(--wa-hover); }
+:is(html.dark, body.dark, html[data-theme="dark"]) .wav-secondary { color: var(--wa-green); }
+/* ---------- botão no topo do chat (igual a "Adicionar à lista") ---------- */
+.wav-header-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin: 0 8px;
+  padding: 0 14px 0 8px;
+  border: 1px solid var(--wa-border);
+  border-radius: 20px;
+  background: var(--wa-surface);
+  color: var(--wa-text);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wav-header-btn:hover { background: var(--wa-hover); }
+
+/* ---------- "Exportar daqui para baixo", no topo do menu do WhatsApp ---------- */
+#wav-menu {
+  position: fixed;
+  z-index: 100002;
+  display: none;
+  flex-direction: column;
+  pointer-events: auto;
+  background: var(--wa-panel);
+  border-radius: 12px 12px 0 0;
+}
+#wav-menu.show { display: flex; animation: wav-in 0.12s ease-out; }
+#wav-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--wa-text);
+  font-size: inherit;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#wav-menu .wav-ico { overflow: visible; }
+#wav-menu button:hover .wav-ico-arrow { animation: wav-drop 0.6s ease-in-out infinite; }
+@keyframes wav-drop { 50% { transform: translateY(2.5px); } }
+#wav-menu button:hover { background: var(--wa-hover); }
+/* se o menu do WhatsApp ficar estreito, o texto corta com "…" em vez de vazar */
+#wav-menu button { min-width: 0; overflow: hidden; }
+#wav-menu button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#wav-menu .wav-sep { display: block; height: 1px; margin: 4px 12px 5px; background: var(--wa-divider); }
+@keyframes wav-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- botão nos separadores de dia (igual à etiqueta de data) ---------- */
+#wav-day {
+  position: fixed;
+  z-index: 99998;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 6px;
+  border: 0;
+  border-radius: 7.5px;
+  background: var(--wa-panel);
+  color: var(--wa-text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--wa-shadow-sm);
+}
+#wav-day.show { display: inline-flex; animation: wav-in 0.12s ease-out; }
+#wav-day:hover { background: var(--wa-hover); }
+
+/* ---------- janela de exportação (igual aos diálogos do WhatsApp) ---------- */
+#wav-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--wa-overlay);
+  overscroll-behavior: contain;
+}
+#wav-modal.show { display: flex; }
+#wav-modal .wav-dialog {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 22px 24px 20px;
+  border-radius: 24px;
+  background: var(--wa-panel);
+  box-shadow: var(--wa-shadow);
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+#wav-modal .wav-titlebar { display: flex; align-items: center; gap: 12px; }
+#wav-modal .wav-brand-lg { flex: none; display: grid; place-items: center; }
+#wav-modal .wav-titles { flex: 1; min-width: 0; }
+#wav-modal h3 { margin: 0; color: var(--wa-text); font-size: 22px; font-weight: 600; text-wrap: balance; }
+#wav-modal .wav-chat { margin: 1px 0 0; color: var(--wa-muted); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#wav-modal .wav-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--wa-icon);
+  cursor: pointer;
+}
+#wav-modal .wav-x:hover { background: var(--wa-hover); }
+
+/* blocos numerados pela ordem de leitura: período, mídias, ação */
+#wav-modal .wav-step { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+#wav-modal .wav-step legend { margin: 0 0 10px; padding: 0; color: var(--wa-text); font-size: 17px; font-weight: 600; }
+
+/* período: escolha única (rádio) com a data de cada atalho embaixo */
+#wav-modal .wav-seg { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+/* 3 em cima e 2 embaixo, cada linha dividida por igual */
+#wav-modal .wav-opt { position: relative; display: block; grid-column: span 2; cursor: pointer; }
+#wav-modal .wav-opt:nth-child(n + 4) { grid-column: span 3; }
+#wav-modal .wav-opt input { position: absolute; opacity: 0; pointer-events: none; }
+#wav-modal .wav-opt > span {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 100%;
+  padding: 12px;
+  border: 1.5px solid var(--wa-border);
+  border-radius: 16px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+#wav-modal .wav-opt > span > span { display: grid; min-width: 0; }
+#wav-modal .wav-opt b { color: var(--wa-text); font-size: 16px; font-weight: 600; white-space: nowrap; }
+#wav-modal .wav-opt small { color: var(--wa-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+#wav-modal .wav-opt .wav-ico, #wav-modal .wav-switch .wav-ico { transition: transform 0.25s cubic-bezier(0.34, 1.7, 0.6, 1); }
+#wav-modal .wav-opt:hover .wav-ico, #wav-modal .wav-switch:hover .wav-ico, #wav-modal .wav-opt input:checked + span .wav-ico { transform: scale(1.12) rotate(-4deg); }
+#wav-modal .wav-opt:hover > span { background: var(--wa-hover); }
+#wav-modal .wav-opt input:checked + span { border-color: var(--wa-green); background: var(--wa-green-tint); box-shadow: inset 0 0 0 1px var(--wa-green); }
+#wav-modal .wav-opt input:focus-visible + span { outline: 2px solid var(--wa-green); outline-offset: 2px; }
+
+#wav-modal .wav-range { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+#wav-modal .wav-range[hidden] { display: none; }
+#wav-modal .wav-range label { display: grid; gap: 4px; color: var(--wa-muted); font-size: 15px; }
+#wav-modal .wav-range-help { grid-column: 1 / -1; color: var(--wa-muted); font-size: 14px; }
+#wav-modal input[type="date"] {
+  width: 100%;
+  height: 38px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid var(--wa-divider);
+  border-radius: 0;
+  background: transparent;
+  color: var(--wa-text);
+  font: inherit;
+  font-size: 15px;
+}
+#wav-modal input[type="date"]:focus-visible { outline: none; border-bottom-color: var(--wa-green); }
+:is(html.dark, body.dark, html[data-theme="dark"]) #wav-modal input[type="date"] { color-scheme: dark; }
+
+/* mídias: interruptores no estilo do WhatsApp */
+#wav-modal .wav-note { margin: -6px 0 4px; color: var(--wa-muted); font-size: 15px; }
+#wav-modal .wav-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--wa-divider);
+  cursor: pointer;
+}
+#wav-modal .wav-switch:last-child { border-bottom: 0; }
+#wav-modal .wav-switch > span { flex: 1; display: grid; gap: 1px; min-width: 0; }
+#wav-modal .wav-switch b { color: var(--wa-text); font-size: 16px; font-weight: 500; }
+#wav-modal .wav-switch small { color: var(--wa-muted); font-size: 14px; }
+#wav-modal .wav-switch input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  border-radius: 13px;
+  background: var(--wa-border);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+:is(html.dark, body.dark, html[data-theme="dark"]) #wav-modal .wav-switch input:not(:checked) { background: #424445; }
+#wav-modal .wav-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+#wav-modal .wav-switch input:checked { background: var(--wa-green); }
+#wav-modal .wav-switch input:checked::after { transform: translateX(20px); }
+#wav-modal .wav-switch input:focus-visible { outline: 2px solid var(--wa-green); outline-offset: 2px; }
+#wav-modal .wav-switch:has(input:disabled) { cursor: default; }
+#wav-modal .wav-switch input:disabled { opacity: 0.45; cursor: default; }
+
+/* aviso antes de mandar áudios ao Groq */
+#wav-modal:focus, #wav-reader:focus { outline: none; }
+#wav-modal .wav-consent { margin: 4px 0 6px; padding: 14px; border: 1.5px solid var(--wa-green); border-radius: 16px; background: var(--wa-green-tint); }
+#wav-modal .wav-consent[hidden] { display: none; }
+#wav-modal .wav-consent b { color: var(--wa-text); font-size: 16px; font-weight: 600; }
+#wav-modal .wav-consent p { margin: 4px 0 12px; color: var(--wa-text); font-size: 15px; text-wrap: pretty; }
+#wav-modal .wav-consent div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+
+/* resumo do que vai acontecer + ações */
+#wav-modal .wav-summary {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--wa-hover);
+  color: var(--wa-muted);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+#wav-modal .wav-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; }
+
+/* ---------- cartão de exportação, no topo da conversa (stage.js) ---------- */
+#wav-stage {
+  position: fixed;
+  z-index: 100000;
+  display: none;
+  padding: 14px 16px 16px;
+  border-radius: 20px;
+  transform-origin: top center;
+  background: color-mix(in srgb, var(--wa-panel) 94%, transparent);
+  box-shadow: 0 18px 60px rgba(11, 20, 26, 0.28), inset 0 0 0 1px var(--wa-border);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+#wav-stage.show { display: block; }
+.wav-st-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.wav-st-top > div { min-width: 0; }
+.wav-st-title { display: block; color: var(--wa-text); font-size: 17px; font-weight: 600; line-height: 1.25; }
+.wav-st-sub { display: block; margin-top: 1px; color: var(--wa-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.wav-st-cancel {
+  flex: none;
+  height: 34px;
+  padding: 0 15px;
+  border: 1px solid var(--wa-border);
+  border-radius: 17px;
+  background: none;
+  color: var(--wa-green-text);
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.wav-st-cancel:hover { background: var(--wa-hover); }
+
+/* item de agora -> feixes -> pacote */
+.wav-st-scene { position: relative; display: grid; grid-template-columns: 76px 1fr 76px; align-items: center; height: 88px; margin-top: 8px; }
+.wav-st-src { position: relative; z-index: 1; will-change: transform; }
+.wav-st-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--c) 14%, var(--wa-panel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--c) 28%, transparent);
+}
+.wav-st-tile > img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.wav-st-tile:has(> img)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--c); }
+.wav-st-badge { position: absolute; right: -7px; bottom: -7px; z-index: 1; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)); }
+.wav-st-wave { display: flex; align-items: center; gap: 3px; height: 38px; color: var(--c); }
+.wav-st-wave i { width: 4px; height: 100%; border-radius: 3px; background: currentColor; transform: scaleY(0.45); }
+.wav-st-beams { width: 100%; height: 80px; overflow: visible; }
+.wav-st-beams path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.wav-st-rail { stroke: var(--wa-border); stroke-width: 2; }
+.wav-st-pulse { stroke: url(#wav-st-g); stroke-width: 4; stroke-dasharray: 26 200; stroke-dashoffset: 26; }
+/* sobre uma reta horizontal o degradê do SVG não pinta (caixa sem altura) */
+.wav-st-pulse:nth-of-type(5) { stroke: #53a6fd; }
+.wav-st-bits { position: absolute; left: 76px; right: 76px; top: 4px; height: 80px; }
+.wav-st-bits i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 2.5px; background: #25d366; opacity: 0; }
+.wav-st-bits i:nth-child(3n + 2) { background: #53a6fd; }
+.wav-st-bits i:nth-child(3n) { background: #a77bff; }
+.wav-st-zip { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--wa-green-tint); }
+.wav-plogo { display: grid; }
+.wav-pring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(37, 211, 102, 0), #25d366 40%, #53a6fd 70%, #a77bff 90%, rgba(167, 123, 255, 0));
+  -webkit-mask: radial-gradient(circle, transparent 34px, #000 35px);
+  mask: radial-gradient(circle, transparent 34px, #000 35px);
+}
+.wav-st-zip em {
+  position: absolute;
+  bottom: -4px;
+  padding: 1px 9px;
+  border-radius: 10px;
+  background: #15803d;
+  color: #fff;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.wav-st-now { display: grid; gap: 1px; min-height: 40px; margin-top: 8px; text-align: center; }
+.wav-st-now b { overflow: hidden; color: var(--wa-text); font-size: 14.5px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.wav-st-now small { color: var(--wa-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.wav-st-bar { height: 6px; margin-top: 8px; border-radius: 4px; background: var(--wa-divider); overflow: hidden; }
+.wav-st-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #25d366, #53a6fd); transform: scaleX(0.02); transform-origin: left; transition: transform 0.25s ease-out; }
+.wav-st-bar.loop i { width: 35%; transition: none; animation: wav-loop 1.3s ease-in-out infinite; }
+@keyframes wav-loop { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+
+/* contadores: cor e número grandes o bastante para ler de relance */
+.wav-st-counts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+.wav-pm { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 1px 6px; padding: 7px 2px 6px; border-radius: 12px; background: var(--wa-hover); opacity: 0.6; transition: opacity 0.2s, background-color 0.2s; }
+.wav-pm i { color: var(--wa-text); font-size: 16px; font-style: normal; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.wav-pm small { grid-column: 1 / -1; text-align: center; color: var(--wa-muted); font-size: 12.5px; }
+.wav-pm.on { opacity: 1; background: color-mix(in srgb, var(--c) 15%, transparent); }
+.wav-ico { display: block; flex: none; }
+
+/* ---------- aviso "Exportação concluída", no meio da conversa (stage.js) ---------- */
+#wav-done {
+  position: fixed;
+  z-index: 100001;
+  display: grid;
+  justify-items: center;
+  width: 320px;
+  padding: 26px 24px 22px;
+  border-radius: 26px;
+  background: var(--wa-panel);
+  box-shadow: 0 18px 60px rgba(11, 20, 26, 0.28), inset 0 0 0 1px var(--wa-border);
+  text-align: center;
+  pointer-events: none; /* é só um aviso: não atrapalha o clique na conversa */
+}
+#wav-done b { margin-top: 16px; color: var(--wa-text); font-size: 20px; font-weight: 600; line-height: 1.25; }
+#wav-done p { margin: 4px 0 0; color: var(--wa-muted); font-size: 15px; line-height: 1.4; text-wrap: balance; }
+.wav-dn-seal { position: relative; display: grid; place-items: center; width: 104px; height: 104px; }
+.wav-dn-seal > * { grid-area: 1 / 1; }
+.wav-dn-seal svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+.wav-dn-disc { fill: #1fa855; }
+.wav-dn-ring { fill: none; stroke: url(#wav-dn-g); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; }
+.wav-dn-check { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 101; }
+.wav-dn-wave { width: 88px; height: 88px; border: 3px solid #25d366; border-radius: 50%; opacity: 0; }
+.wav-dn-seal i { width: 9px; height: 9px; border-radius: 3px; opacity: 0; }
+
+/* ---------- barra do modo de seleção ---------- */
+#wav-bar {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 28px;
+  background: var(--wa-panel);
+  box-shadow: var(--wa-shadow);
+}
+#wav-bar.show { display: flex; animation: wav-in 0.15s ease-out; }
+#wav-bar .wav-count { margin-right: 6px; color: var(--wa-muted); font-size: 14px; }
+#wav-bar .wav-count b { color: var(--wa-text); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* ---------- toast (igual aos avisos do WhatsApp) ---------- */
+#wav-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 100000;
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--WDS-surface-inverse, #3b4a54);
+  color: var(--WDS-content-inverse, #fff);
+  box-shadow: var(--wa-shadow);
+  font-size: 15.5px;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.18s ease, transform 0.2s ease;
+  overflow-wrap: anywhere;
+}
+#wav-toast.show { opacity: 1; transform: translate(-50%, 0); }
+:is(html.dark, body.dark, html[data-theme="dark"]) #wav-toast { background: var(--WDS-surface-inverse, #eeeeee); color: var(--WDS-content-inverse, #0a0a0a); }
+
+@media (prefers-reduced-motion: reduce) {
+  #wav-menu.show, #wav-day.show, #wav-bar.show, #wav-menu button:hover .wav-ico-arrow { animation: none; }
+  .wav-st-bar i, .wav-pm, #wav-modal .wav-ico { transition: none; }
+  .wav-st-bar.loop i { width: 100%; opacity: 0.45; animation: none; }
+  #wav-modal .wav-switch input, #wav-modal .wav-switch input::after, #wav-modal .wav-opt span { transition: none; }
+  #wav-toast { transition: none; }
+}
+
+/* ---------- efeitos de leitura (fx.js, animados com GSAP) ---------- */
+#wav-fx, #wav-fx-top {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  pointer-events: none;
+}
+#wav-fx-top { z-index: 100004; }
+/* contorno verde da conversa enquanto ela é lida; corta o feixe */
+.wav-fx-glow {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 0;
+  --wav-glow: 0.7;
+  box-shadow: inset 0 0 0 2px rgba(37, 211, 102, var(--wav-glow)), inset 0 0 36px rgba(37, 211, 102, calc(var(--wav-glow) * 0.35));
+}
+/* feixe que varre a conversa (sobe nas exportações por período, desce em "daqui para baixo") */
+.wav-fx-beam {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(to top, rgba(37, 211, 102, 0) 0%, rgba(37, 211, 102, 0.16) 70%, rgba(83, 166, 253, 0.28) 96%, rgba(167, 123, 255, 0) 100%);
+  will-change: transform, opacity;
+}
+.wav-fx-beam.down { background: linear-gradient(to bottom, rgba(37, 211, 102, 0) 0%, rgba(37, 211, 102, 0.16) 70%, rgba(83, 166, 253, 0.28) 96%, rgba(167, 123, 255, 0) 100%); transform: none; }
+/* contorno que pisca na mensagem lida */
+.wav-fx-flash {
+  position: absolute;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #25d366, 0 0 18px rgba(37, 211, 102, 0.45);
+  background: rgba(37, 211, 102, 0.07);
+  will-change: transform, opacity;
+}
+/* mídia voando até o cartão */
+.wav-fx-chip { position: absolute; left: 0; top: 0; filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--c) 55%, transparent)); will-change: transform, opacity; }
+
+/* ---------- mensagem cujo arquivo está saindo agora ---------- */
+.wav-fx-take { position: absolute; will-change: opacity; }
+.wav-fx-box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(83, 166, 253, 0.1);
+  box-shadow: 0 0 0 3px #25d366, 0 0 30px rgba(37, 211, 102, 0.55);
+}
+.wav-fx-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 80px; background: linear-gradient(90deg, rgba(37, 211, 102, 0), rgba(37, 211, 102, 0.4) 60%, rgba(83, 166, 253, 0.65) 92%, rgba(167, 123, 255, 0)); }
+.wav-fx-tag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 6px 16px;
+  border-radius: 18px;
+  background: #15803d;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.wav-fx-take.fail .wav-fx-box { box-shadow: 0 0 0 3px #d93025; background: rgba(217, 48, 37, 0.12); }
+.wav-fx-take.fail .wav-fx-tag { background: #b3261e; }
+.wav-fx-cable { position: absolute; overflow: visible; pointer-events: none; }
+.wav-fx-cable path { fill: none; stroke: rgba(37, 211, 102, 0.35); stroke-width: 3; }
+.wav-fx-cable .on { stroke: #53a6fd; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 30 200; stroke-dashoffset: 30; filter: drop-shadow(0 0 6px #53a6fd); }
+/* Plano B do vídeo: com o visualizador aberto, o contorno da conversa ficaria solto por cima dele. */
+body:has([data-testid="media-viewer-modal"]) #wav-fx { visibility: hidden; }
+
+/* Exportando: a lista de conversas fica travada (ui.js bloqueia os cliques). */
+body.wav-busy :is(#side, #pane-side) { cursor: not-allowed; }
+body.wav-busy :is(#side, #pane-side) * { cursor: not-allowed !important; }
+
+/* ---------- transcrição embaixo do áudio (dentro da bolha) ----------
+   --wav-bubble / --wav-bubble-text vêm da bolha de verdade (transcribe.js);
+   os valores abaixo são só reserva. */
+.wav-tr {
+  --wav-bubble-fb: #ffffff;
+  --wav-green: var(--WDS-content-action-emphasized, #1daa61);
+  position: relative; /* pinta por cima do canto arredondado da bolha */
+  box-sizing: border-box;
+  /* Não conta para a largura da bolha: ocupa a largura do áudio e o texto quebra nela. */
+  width: 0;
+  min-width: 100%;
+  margin: -6px 0 2px; /* sobe um pouco e cobre o canto de baixo da bolha */
+  /* Mesma letra do texto das mensagens, lida do WhatsApp (transcribe.js). */
+  font-size: var(--wav-msg-size, 14.2px);
+  line-height: var(--wav-msg-line, 19px);
+  color: var(--wav-bubble-text, var(--WDS-content-default, #111b21));
+}
+.wav-tr-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px 6px 10px;
+  border-radius: 0 0 12px 12px;
+  background: var(--wav-bubble, var(--wav-bubble-fb));
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  color: var(--wav-green);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.wav-tr-btn span { transition: opacity 0.15s; }
+.wav-tr-btn:hover span { opacity: 0.8; }
+.wav-tr-btn:focus-visible { outline: 2px solid var(--wav-green); outline-offset: -2px; }
+.wav-tr-btn[disabled] { cursor: default; color: var(--WDS-content-deemphasized, #667781); }
+.wav-tr-btn[disabled] svg { color: var(--wav-green); animation: wav-tr-pulse 1s ease-in-out infinite; }
+.wav-tr-btn[hidden], .wav-tr-text[hidden] { display: none; }
+.wav-tr-text {
+  position: relative;
+  box-sizing: border-box;
+  padding: 10px 14px 4px 20px;
+  border-radius: 0 0 8px 8px;
+  background: var(--wav-bubble, var(--wav-bubble-fb));
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+/* Filete verde à esquerda do texto. */
+.wav-tr-text::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--wav-green);
+}
+/* Com erro ainda aparece o "Tentar de novo": o texto fica entre a bolha e a aba. */
+.wav-tr[data-state="error"] .wav-tr-text { border-radius: 0; padding-bottom: 4px; box-shadow: none; }
+.wav-tr[data-state="error"] .wav-tr-text::before { background: var(--WDS-content-deemphasized, #667781); bottom: 4px; }
+.wav-tr-text.wav-tr-err { color: var(--WDS-content-deemphasized, #667781); font-size: 12.5px; }
+.wav-tr[data-state="error"] .wav-tr-btn { padding-top: 4px; }
+:is(html.dark, body.dark, html[data-theme="dark"], body[data-theme="dark"]) .wav-tr {
+  --wav-bubble-fb: #242626;
+  --wav-green: var(--WDS-content-action-emphasized, #21c063);
+  color: var(--wav-bubble-text, var(--WDS-content-default, #fafafa));
+}
+:is(html.dark, body.dark, html[data-theme="dark"], body[data-theme="dark"]) .wav-tr-text.wav-tr-err { color: var(--WDS-content-deemphasized, rgba(255, 255, 255, 0.6)); }
+@keyframes wav-tr-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .wav-tr-btn[disabled] svg { animation: none; } }
+
+/* Botão discreto de tela cheia, no canto da transcrição. */
+.wav-tr-full {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--WDS-content-deemphasized, #667781);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+.wav-tr-text:hover .wav-tr-full, .wav-tr-full:focus-visible { opacity: 1; }
+.wav-tr-full:hover { opacity: 1; background: rgba(11, 20, 26, 0.08); }
+.wav-tr-full:active { background: rgba(11, 20, 26, 0.14); }
+.wav-tr-full:focus-visible { outline: 2px solid var(--wav-green); outline-offset: 1px; }
+.wav-tr-full[hidden] { display: none; }
+/* Fila de ações embaixo do texto: refazer, excluir, tela cheia e recolher.
+   Recolhida, a transcrição vira a aba "Ver transcrição". */
+.wav-tr-tools { display: flex; justify-content: flex-end; gap: 2px; margin: 2px -8px 0 0; white-space: normal; user-select: none; }
+.wav-tr-tools[hidden], .wav-tr-note[hidden] { display: none; }
+.wav-tr-del:hover { color: #d93025; }
+.wav-tr-note { display: block; margin-top: 4px; color: var(--WDS-content-deemphasized, #667781); font-size: 12.5px; line-height: 1.35; white-space: normal; }
+.wav-word { display: inline-block; }
+
+/* ---------- "Transcrevendo" por cima do áudio (GSAP em fx.js) ---------- */
+.wav-live {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 6px); /* a caixa sobe 6px por cima da bolha */
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 7.5px 7.5px 0 0;
+  background: var(--wav-bubble, var(--wav-bubble-fb));
+  color: var(--wav-green);
+  cursor: progress;
+  user-select: none;
+}
+.wav-live-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--wav-green) 30%, transparent), transparent);
+}
+.wav-live-label { position: absolute; left: 14px; top: 8px; display: flex; font-size: 14px; font-weight: 600; line-height: 18px; }
+.wav-live-label span { display: inline-block; }
+.wav-live-wave { position: absolute; left: 150px; right: 14px; top: 5px; height: 24px; display: flex; align-items: center; justify-content: space-between; }
+.wav-live-wave i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(0.35); }
+.wav-live-words { position: absolute; inset: 26px 0 0; }
+.wav-live-words b {
+  position: absolute;
+  top: 0;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--wav-green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+  white-space: nowrap;
+  opacity: 0;
+}
+:is(html.dark, body.dark, html[data-theme="dark"], body[data-theme="dark"]) .wav-tr-full { color: var(--WDS-content-deemphasized, rgba(255, 255, 255, 0.6)); }
+:is(html.dark, body.dark, html[data-theme="dark"], body[data-theme="dark"]) .wav-tr-full:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ---------- leitor da transcrição em tela cheia ---------- */
+#wav-reader {
+  --r-bg: var(--WDS-surface-default, #ffffff);
+  --r-bar: var(--WDS-surface-elevated-default, #ffffff);
+  --r-text: var(--WDS-content-default, #111b21);
+  --r-muted: var(--WDS-content-deemphasized, #667781);
+  --r-line: var(--WDS-lines-divider, #e9edef);
+  --r-hover: var(--WDS-surface-highlight, rgba(11, 20, 26, 0.06));
+  --r-green: var(--WDS-content-action-emphasized, #1daa61);
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  background: var(--r-bg);
+  color: var(--r-text);
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#wav-reader.show { opacity: 1; transform: none; }
+#wav-reader[hidden] { display: none; }
+:is(html.dark, body.dark, html[data-theme="dark"], body[data-theme="dark"]) #wav-reader {
+  --r-bg: var(--WDS-surface-default, #161717);
+  --r-bar: var(--WDS-surface-elevated-default, #1d1f1f);
+  --r-text: var(--WDS-content-default, #fafafa);
+  --r-muted: var(--WDS-content-deemphasized, rgba(255, 255, 255, 0.6));
+  --r-line: var(--WDS-lines-divider, rgba(255, 255, 255, 0.1));
+  --r-hover: var(--WDS-surface-highlight, rgba(255, 255, 255, 0.1));
+  --r-green: var(--WDS-content-action-emphasized, #21c063);
+}
+.wav-reader-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--r-bar);
+  border-bottom: 1px solid var(--r-line);
+}
+.wav-reader-titles { flex: 1; min-width: 0; }
+#wav-reader h2 { margin: 0; font-size: 18px; font-weight: 500; color: var(--r-text); }
+.wav-reader-meta { display: block; overflow: hidden; color: var(--r-muted); font-size: 13.5px; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; }
+.wav-reader-tools { display: flex; align-items: center; gap: 6px; }
+.wav-reader-tools button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  color: var(--r-text);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.wav-reader-tools button:hover { background: var(--r-hover); }
+.wav-reader-tools button:active { background: var(--r-line); }
+.wav-reader-tools button:focus-visible { outline: 2px solid var(--r-green); outline-offset: 1px; }
+.wav-reader-tools button:disabled { opacity: 0.35; cursor: default; background: none; }
+.wav-reader-tools .wav-reader-copy { border: 1px solid var(--r-line); color: var(--r-green); }
+.wav-reader-tools .wav-reader-x { padding: 0; width: 40px; color: var(--r-muted); }
+.wav-reader-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.wav-reader-text {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: 40px 28px 80px;
+  font-size: var(--wav-reader-size, 22px);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+@media (prefers-reduced-motion: reduce) {
+  #wav-reader, .wav-tr-full { transition: none; }
+  #wav-reader { transform: none; }
+}

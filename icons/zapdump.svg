@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img"><title>Zap Dump</title><defs>
+<clipPath id="zt0c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt0g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt0r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt0f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt0g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg>

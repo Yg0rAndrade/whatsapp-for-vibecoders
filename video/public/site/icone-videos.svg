@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="wav-ico" width="48" height="48" viewBox="0 0 24 24" aria-hidden="true">
+      <defs><linearGradient id="wav-ig6" x1="4" y1="1" x2="20" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#b79bff"/><stop offset="1" stop-color="#7c4df3"/></linearGradient></defs>
+      <rect x="1" y="1" width="22" height="22" rx="7" fill="url(#wav-ig6)"/>
+      <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 7.9v8.2l6.8-4.1Z" fill="#fff" stroke-width="1.2"/></g></svg>

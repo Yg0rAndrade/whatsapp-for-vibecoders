@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="wav-ico wav-ico-down" width="48" height="48" viewBox="0 0 32 32" aria-hidden="true">
+      <defs><linearGradient id="wav-ig5" x1="26" y1="2" x2="4" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+      <linearGradient id="wav-ig5b" x1="18" y1="14" x2="30" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#6cb8ff"/><stop offset="1" stop-color="#2f7df0"/></linearGradient></defs>
+      <path d="M11.2 25.2A12 12 0 1 0 4.6 18.6Q5.2 20 4.9 21.4L4 25.8Q3.9 26.5 4.6 26.3L8.8 25.1Q10 24.8 11.2 25.2Z" fill="url(#wav-ig5)"/>
+      <g fill="none" stroke="#0f4237" stroke-width="1.9" stroke-linecap="round"><path d="M8.6 12.6Q10.5 10.2 12.4 12.6M16.4 12.6Q18.3 10.2 20.2 12.6M11.4 16.4Q13.2 18.6 15.4 17.6"/></g>
+      <g class="wav-ico-arrow"><circle cx="23.4" cy="22.6" r="8" fill="url(#wav-ig5b)" stroke="var(--wa-panel, #fff)" stroke-width="1.8"/>
+      <path d="M23.4 18.4v8M20 23.2l3.4 3.4 3.4-3.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

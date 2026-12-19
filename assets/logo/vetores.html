@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zap Dump — logo e mascote</title>
+<style>
+:root{--bg:#161717;--panel:#1d1f1f;--text:#fafafa;--dim:#a5a9a8;--line:rgba(255,255,255,.1);--green:#21c063}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:44px 24px 90px}h1{font-size:30px;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:19px;margin:0 0 6px}
+.lead,.notes{color:var(--dim);max-width:74ch}.lead{margin:0 0 30px}.notes{margin:0 0 18px;font-size:14px}.notes b{color:var(--text);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row3{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stage{border-radius:16px;padding:22px;display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
+.light{background:#fff;color:#54656f}.dark{background:#0b0c0c;color:#a5a9a8;border:1px solid var(--line)}.wa{background:#21c063}.paper{background:#f0ebe3;color:#54656f}
+.size{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px}
+.tile{border-radius:16px;padding:26px;display:grid;place-items:center;gap:10px;font-size:12px;min-height:170px}
+.ctx{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap}
+.menu{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:16px;font-size:14.5px}.menu.light{color:#111b21;box-shadow:0 2px 10px rgba(0,0,0,.12)}.menu.dark{background:#1d1f1f;color:#fafafa}
+.tab{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px 8px 0 0;font-size:12px}.tab.light{background:#dee1e6;color:#111}.tab.dark{background:#35363a;color:#eee}
+.pngrow{display:flex;gap:26px;align-items:flex-end}.col{flex-direction:column;align-items:flex-start;gap:18px}
+ul.rules{margin:0;padding-left:20px;color:var(--dim);font-size:14px}ul.rules li{margin:4px 0}ul.rules b{color:var(--text)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}.chip i{width:22px;height:22px;border-radius:6px;border:1px solid var(--line)}
+code{font-size:12.5px;color:#cfd3d2}
+.wav-mascot{flex:none;display:inline-grid;place-items:center;cursor:pointer}.wav-mascot svg{display:block;overflow:visible}
+.wav-m-eyes{transform-box:fill-box;transform-origin:center}.blink .wav-m-eyes{animation:blink .28s ease}@keyframes blink{50%{transform:scaleY(.12)}}
+.hop svg{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes hop{40%{transform:translateY(-14%) scale(1.04,.96)}}
+@media (max-width:860px){.row,.row3{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<h1>Zap Dump · logo e mascote</h1>
+<p class="lead">Refinamento do balão sorridente seguindo o processo da skill <b>SVG Logo Designer</b>: conceito escolhido, teste em todos os tamanhos, versões de cor, logo com nome e regras de uso. Tudo sai de <code>scripts/build-logo.mjs</code>. Clique num mascote para ver a piscada e o pulo.</p>
+
+<section class="card"><h2>Antes e depois</h2>
+<p class="notes">Antes: a pontinha era um triângulo colado por cima da bola, com degradê próprio (emenda e cor quebrada). Depois: o <b>mesmo desenho</b>, com bola e pontinha num contorno só, curva suave nas emendas, degradê contínuo e traço do rosto um pouco mais fino (3.6 → 3).</p>
+<div class="row"><div class="stage dark" style="position:relative"><span style="position:absolute;top:12px;left:14px;font:700 11px/1 system-ui;letter-spacing:.08em;padding:5px 9px;border-radius:99px;background:#e5484d;color:#fff">ANTES</span><div class="size"><span class="wav-mascot" style="width:160px;height:160px"><svg viewBox="0 0 64 64" width="160" height="160"><defs><linearGradient id="cur7" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur7)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur7)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>160px</span></div><div class="size"><span class="wav-mascot" style="width:64px;height:64px"><svg viewBox="0 0 64 64" width="64" height="64"><defs><linearGradient id="cur8" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur8)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur8)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>64px</span></div><div class="size"><span class="wav-mascot" style="width:48px;height:48px"><svg viewBox="0 0 64 64" width="48" height="48"><defs><linearGradient id="cur9" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur9)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur9)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>48px</span></div><div class="size"><span class="wav-mascot" style="width:32px;height:32px"><svg viewBox="0 0 64 64" width="32" height="32"><defs><linearGradient id="cur10" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur10)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur10)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>32px</span></div><div class="size"><span class="wav-mascot" style="width:24px;height:24px"><svg viewBox="0 0 64 64" width="24" height="24"><defs><linearGradient id="cur11" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur11)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur11)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>24px</span></div><div class="size"><span class="wav-mascot" style="width:16px;height:16px"><svg viewBox="0 0 64 64" width="16" height="16"><defs><linearGradient id="cur12" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur12)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur12)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>16px</span></div></div><div class="stage dark" style="position:relative"><span style="position:absolute;top:12px;left:14px;font:700 11px/1 system-ui;letter-spacing:.08em;padding:5px 9px;border-radius:99px;background:#21c063;color:#fff">DEPOIS</span><div class="size"><span class="wav-mascot" style="width:160px;height:160px"><svg viewBox="0 0 64 64" width="160" height="160" aria-hidden="true"><defs>
+<clipPath id="zt13c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt13g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt13r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt13f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt13g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>160px</span></div><div class="size"><span class="wav-mascot" style="width:64px;height:64px"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs>
+<clipPath id="zt14c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt14g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt14r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt14f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt14g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>64px</span></div><div class="size"><span class="wav-mascot" style="width:48px;height:48px"><svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><defs>
+<clipPath id="zt15c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt15g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt15r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt15f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt15g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>48px</span></div><div class="size"><span class="wav-mascot" style="width:32px;height:32px"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><defs>
+<clipPath id="zt16c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt16g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt16r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt16f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt16g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>32px</span></div><div class="size"><span class="wav-mascot" style="width:24px;height:24px"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><defs>
+<clipPath id="zt17c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt17g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt17r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt17f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt17g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>24px</span></div><div class="size"><span class="wav-mascot" style="width:16px;height:16px"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><defs>
+<clipPath id="zt18c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt18g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt18r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt18f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt18g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>16px</span></div></div></div>
+<div class="row" style="margin-top:14px"><div class="stage light" style="position:relative"><span style="position:absolute;top:12px;left:14px;font:700 11px/1 system-ui;letter-spacing:.08em;padding:5px 9px;border-radius:99px;background:#e5484d;color:#fff">ANTES</span><div class="size"><span class="wav-mascot" style="width:160px;height:160px"><svg viewBox="0 0 64 64" width="160" height="160"><defs><linearGradient id="cur19" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur19)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur19)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>160px</span></div><div class="size"><span class="wav-mascot" style="width:64px;height:64px"><svg viewBox="0 0 64 64" width="64" height="64"><defs><linearGradient id="cur20" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur20)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur20)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>64px</span></div><div class="size"><span class="wav-mascot" style="width:48px;height:48px"><svg viewBox="0 0 64 64" width="48" height="48"><defs><linearGradient id="cur21" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur21)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur21)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>48px</span></div><div class="size"><span class="wav-mascot" style="width:32px;height:32px"><svg viewBox="0 0 64 64" width="32" height="32"><defs><linearGradient id="cur22" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur22)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur22)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>32px</span></div><div class="size"><span class="wav-mascot" style="width:24px;height:24px"><svg viewBox="0 0 64 64" width="24" height="24"><defs><linearGradient id="cur23" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur23)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur23)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>24px</span></div><div class="size"><span class="wav-mascot" style="width:16px;height:16px"><svg viewBox="0 0 64 64" width="16" height="16"><defs><linearGradient id="cur24" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e8c78"/><stop offset="1" stop-color="#5bd884"/></linearGradient></defs><g class="wav-m-body"><circle cx="34" cy="30" r="27" fill="url(#cur24)"/><path d="M13 44 L7.5 59.5 Q7 61 8.6 60.4 L26 54.5 Z" fill="url(#cur24)"/><g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"><path d="M21 28 Q25.5 22.5 30 28"/><path d="M38 28 Q42.5 22.5 47 28"/></g><ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity="0.9"/><path class="wav-m-smile" d="M27 36 Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3.6" stroke-linecap="round"/></g></svg></span><span>16px</span></div></div><div class="stage light" style="position:relative"><span style="position:absolute;top:12px;left:14px;font:700 11px/1 system-ui;letter-spacing:.08em;padding:5px 9px;border-radius:99px;background:#21c063;color:#fff">DEPOIS</span><div class="size"><span class="wav-mascot" style="width:160px;height:160px"><svg viewBox="0 0 64 64" width="160" height="160" aria-hidden="true"><defs>
+<clipPath id="zt25c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt25g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt25r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt25f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt25g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>160px</span></div><div class="size"><span class="wav-mascot" style="width:64px;height:64px"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs>
+<clipPath id="zt26c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt26g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt26r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt26f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt26g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>64px</span></div><div class="size"><span class="wav-mascot" style="width:48px;height:48px"><svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><defs>
+<clipPath id="zt27c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt27g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt27r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt27f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt27g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>48px</span></div><div class="size"><span class="wav-mascot" style="width:32px;height:32px"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><defs>
+<clipPath id="zt28c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt28g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt28r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt28f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt28g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>32px</span></div><div class="size"><span class="wav-mascot" style="width:24px;height:24px"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><defs>
+<clipPath id="zt29c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt29g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt29r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt29f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt29g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>24px</span></div><div class="size"><span class="wav-mascot" style="width:16px;height:16px"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><defs>
+<clipPath id="zt30c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt30g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt30r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt30f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt30g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>16px</span></div></div></div></section>
+
+<section class="card"><h2>Versões de cor</h2>
+<p class="notes">Colorida (padrão). Monocromática escura e clara, com o rosto vazado, para lugares de uma cor só (carimbo, marca d'água, fundo verde). Nunca coloque a colorida sobre o verde do WhatsApp; ali vai a mono clara.</p>
+<div class="row3">
+<div class="tile light"><span class="wav-mascot" style="width:96px;height:96px"><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><defs>
+<clipPath id="zt31c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt31g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt31r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt31f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt31g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>colorida · fundo claro</span></div>
+<div class="tile dark"><span class="wav-mascot" style="width:96px;height:96px"><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><defs>
+<clipPath id="zt32c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt32g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt32r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt32f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt32g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span>colorida · fundo escuro</span></div>
+<div class="tile paper"><span class="wav-mascot" style="width:96px;height:96px"><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><defs><mask id="zt33m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="#fff"/><g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/><path d="M27 36Q34 43.5 41 36"/></g></mask></defs>
+<g class="wav-m-body"><rect width="64" height="64" fill="#111b21" mask="url(#zt33m)"/></g></svg></span><span>mono escura</span></div>
+<div class="tile wa" style="color:#fff"><span class="wav-mascot" style="width:96px;height:96px"><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><defs><mask id="zt34m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="#fff"/><g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/><path d="M27 36Q34 43.5 41 36"/></g></mask></defs>
+<g class="wav-m-body"><rect width="64" height="64" fill="#ffffff" mask="url(#zt34m)"/></g></svg></span><span>mono clara · sobre verde</span></div>
+</div>
+<div class="chips" style="margin-top:16px"><span class="chip"><i style="background:#1e8c78"></i>degradê topo <code>#1e8c78</code></span><span class="chip"><i style="background:#3cb27e"></i>degradê meio <code>#3cb27e</code></span><span class="chip"><i style="background:#5bd884"></i>degradê base <code>#5bd884</code></span><span class="chip"><i style="background:#174f43"></i>rosto <code>#174f43</code></span><span class="chip"><i style="background:#f2909f"></i>bochecha <code>#f2909f</code></span><span class="chip"><i style="background:#111b21"></i>texto <code>#111b21</code></span><span class="chip"><i style="background:#21c063"></i>verde WhatsApp <code>#21c063</code></span></div></section>
+
+<section class="card"><h2>Logo com nome</h2>
+<p class="notes">Horizontal para cabeçalho, loja do Chrome e README; vertical para perfis e capas. O nome usa a fonte do sistema em negrito (a extensão não tem fonte própria), "Zap" na cor do texto e "Texto" em verde.</p>
+<div class="row">
+<div class="tile light"><svg viewBox="0 0 258 64" width="372" height="96" aria-hidden="true"><defs>
+<clipPath id="zt35c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt35g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt35r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt35f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt35g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g><text x="72" y="42.5" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="-0.02em" text-anchor="start"><tspan fill="#111b21">Zap</tspan><tspan fill="#159b52" dx="0.22em">Dump</tspan></text></svg></div>
+<div class="tile dark"><svg viewBox="0 0 258 64" width="372" height="96" aria-hidden="true"><defs>
+<clipPath id="zt36c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt36g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt36r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt36f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt36g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g><text x="72" y="42.5" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="-0.02em" text-anchor="start"><tspan fill="#ffffff">Zap</tspan><tspan fill="#21c063" dx="0.22em">Dump</tspan></text></svg></div>
+<div class="tile light"><svg viewBox="0 0 120 104" width="220" height="191" aria-hidden="true"><g transform="translate(26 0) scale(1.06)"><defs>
+<clipPath id="zt37c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt37g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt37r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt37f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt37g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></g><text x="60" y="97" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.02em" text-anchor="middle"><tspan fill="#111b21">Zap</tspan><tspan fill="#159b52" dx="0.22em">Dump</tspan></text></svg></div>
+<div class="tile dark"><svg viewBox="0 0 120 104" width="220" height="191" aria-hidden="true"><g transform="translate(26 0) scale(1.06)"><defs>
+<clipPath id="zt38c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt38g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt38r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt38f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt38g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></g><text x="60" y="97" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.02em" text-anchor="middle"><tspan fill="#ffffff">Zap</tspan><tspan fill="#21c063" dx="0.22em">Dump</tspan></text></svg></div>
+</div></section>
+
+<section class="card"><h2>Em uso</h2>
+<div class="ctx">
+<div class="menu light"><span class="wav-mascot" style="width:24px;height:24px"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><defs>
+<clipPath id="zt39c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt39g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt39r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt39f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt39g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span> Exportar conversa</div><div class="menu dark"><span class="wav-mascot" style="width:24px;height:24px"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><defs>
+<clipPath id="zt40c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt40g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt40r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt40f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt40g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span> Exportar conversa</div>
+<div class="tab light"><span class="wav-mascot" style="width:16px;height:16px"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><defs>
+<clipPath id="zt41c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt41g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt41r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt41f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt41g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span> Zap Dump</div><div class="tab dark"><span class="wav-mascot" style="width:16px;height:16px"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><defs>
+<clipPath id="zt42c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt42g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt42r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt42f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt42g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span> Zap Dump</div>
+<div class="menu dark"><span class="wav-mascot" style="width:34px;height:34px"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs>
+<clipPath id="zt43c"><path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z"/></clipPath>
+<linearGradient id="zt43g" x1="60" y1="4" x2="8" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e8c78"/><stop offset=".5" stop-color="#3cb27e"/><stop offset="1" stop-color="#5bd884"/></linearGradient>
+<radialGradient id="zt43r" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#0b4f45" stop-opacity="0"/><stop offset="1" stop-color="#0b4f45" stop-opacity=".22"/></radialGradient>
+<filter id="zt43f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<g class="wav-m-body">
+<path d="M27.47 56.2A27 27 0 1 0 9.15 40.55Q10.62 43.5 9.96 47L7.84 58.13Q7.6 59.4 8.9 59.05L20.31 55.99Q23.89 55.03 27.47 56.2Z" fill="url(#zt43g)"/>
+<ellipse cx="19.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/><ellipse cx="48.5" cy="35" rx="3.3" ry="2" fill="#f2909f" opacity=".9"/>
+<g class="wav-m-eyes" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"><path d="M21 28Q25.5 22.5 30 28"/><path d="M38 28Q42.5 22.5 47 28"/></g>
+<path class="wav-m-smile" d="M27 36Q34 43.5 41 36" fill="none" stroke="#174f43" stroke-width="3" stroke-linecap="round"/>
+</g></svg></span><span><b>Lendo a conversa…</b><br><span style="color:#a5a9a8;font-size:13px">128 mensagens · 4 áudios</span></span></div>
+</div></section>
+
+<section class="card"><h2>PNGs gerados com resvg-js</h2>
+<p class="notes">Linha de cima: <code>icons/</code> de hoje. Linha de baixo: novos, de <code>assets/logo/vetor/png/</code> (rode <code>node build-icons.mjs</code> na pasta scripts). Tamanho real.</p>
+<div class="row"><div class="stage dark col"><div class="pngrow"><div class="size"><img src="../../icons/icon-128.png" width="128" height="128" alt=""><span>atual 128</span></div><div class="size"><img src="../../icons/icon-48.png" width="48" height="48" alt=""><span>atual 48</span></div><div class="size"><img src="../../icons/icon-32.png" width="32" height="32" alt=""><span>atual 32</span></div><div class="size"><img src="../../icons/icon-16.png" width="16" height="16" alt=""><span>atual 16</span></div></div><div class="pngrow"><div class="size"><img src="vetor/png/icon-128.png" width="128" height="128" alt=""><span>novo 128</span></div><div class="size"><img src="vetor/png/icon-48.png" width="48" height="48" alt=""><span>novo 48</span></div><div class="size"><img src="vetor/png/icon-32.png" width="32" height="32" alt=""><span>novo 32</span></div><div class="size"><img src="vetor/png/icon-16.png" width="16" height="16" alt=""><span>novo 16</span></div></div></div><div class="stage light col"><div class="pngrow"><div class="size"><img src="../../icons/icon-128.png" width="128" height="128" alt=""><span>atual 128</span></div><div class="size"><img src="../../icons/icon-48.png" width="48" height="48" alt=""><span>atual 48</span></div><div class="size"><img src="../../icons/icon-32.png" width="32" height="32" alt=""><span>atual 32</span></div><div class="size"><img src="../../icons/icon-16.png" width="16" height="16" alt=""><span>atual 16</span></div></div><div class="pngrow"><div class="size"><img src="vetor/png/icon-128.png" width="128" height="128" alt=""><span>novo 128</span></div><div class="size"><img src="vetor/png/icon-48.png" width="48" height="48" alt=""><span>novo 48</span></div><div class="size"><img src="vetor/png/icon-32.png" width="32" height="32" alt=""><span>novo 32</span></div><div class="size"><img src="vetor/png/icon-16.png" width="16" height="16" alt=""><span>novo 16</span></div></div></div></div></section>
+
+<section class="card"><h2>Regras de uso</h2>
+<ul class="rules">
+<li><b>Tamanho:</b> o mesmo desenho serve de 16px para cima. O nome só aparece a partir de 120px de largura.</li>
+<li><b>Respiro:</b> deixe em volta pelo menos metade da altura do balão, sem texto nem outro elemento.</li>
+<li><b>Fundo:</b> colorida sobre branco, cinza ou preto; mono clara sobre verde ou foto; mono escura em impressão de uma cor.</li>
+<li><b>Não:</b> esticar, girar, trocar as cores, pôr sombra ou contorno, nem desenhar um telefone dentro (fica parecido demais com o logo do WhatsApp).</li>
+<li><b>Animação:</b> mantenha as classes <code>wav-m-body</code>, <code>wav-m-eyes</code> e <code>wav-m-smile</code>; o GSAP do <code>fx.js</code> depende delas.</li>
+</ul></section>
+</main>
+<script>
+document.addEventListener("click",(e)=>{const m=e.target.closest(".wav-mascot");if(!m)return;m.classList.remove("blink","hop");void m.offsetWidth;m.classList.add("blink","hop");setTimeout(()=>m.classList.remove("blink","hop"),600)});
+setInterval(()=>{const a=document.querySelectorAll(".wav-mascot");const o=a[Math.floor(Math.random()*a.length)];o.classList.add("blink");setTimeout(()=>o.classList.remove("blink"),300)},900);
+</script></body></html>

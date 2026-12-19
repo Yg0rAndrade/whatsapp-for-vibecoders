@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <title>Zap Dump</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="top">
+      <img src="../icons/zapdump.svg" width="36" height="36" alt="" class="logo">
+      <h1 translate="no">Zap Dump</h1>
+      <span id="ver" class="ver" translate="no"></span>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Seções do menu">
+      <button type="button" role="tab" id="tab-export" data-page="export" aria-controls="page-export" aria-selected="true">Exportar</button>
+      <button type="button" role="tab" id="tab-tr" data-page="tr" aria-controls="page-tr" aria-selected="false" tabindex="-1">Transcrição</button>
+      <button type="button" role="tab" id="tab-log" data-page="log" aria-controls="page-log" aria-selected="false" tabindex="-1">Registro<i id="logDot" class="dot" hidden></i><span id="logDotLabel" class="sr-only"></span></button>
+    </nav>
+
+    <main>
+      <!-- Exportar -->
+      <section id="page-export" class="page" role="tabpanel" aria-labelledby="tab-export">
+        <button type="button" id="export" class="primary">Exportar esta conversa</button>
+        <p id="hint" class="hint" role="status" hidden>Abra uma conversa no WhatsApp Web e clique de novo.</p>
+        <div id="hintReload" class="hint-box" role="status" hidden>
+          <b>Esta aba ainda não tem o Zap Dump</b>
+          <p>Se ela já é o WhatsApp Web, ele estava aberto antes da instalação: recarregue a página e tente de novo.</p>
+          <div>
+            <button type="button" id="open" class="link">Abrir WhatsApp Web</button>
+            <button type="button" id="reload" class="secondary">Recarregar esta aba</button>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="media-title">
+          <h2 id="media-title">O que vai junto</h2>
+          <label class="switch">
+            <span class="ico" data-icon="audio"></span>
+            <span class="what"><b>Áudios</b><small>Sem marcar como ouvidos</small></span>
+            <input type="checkbox" id="audio" name="audio" role="switch">
+          </label>
+          <label class="switch">
+            <span class="ico" data-icon="video"></span>
+            <span class="what"><b>Vídeos</b><small>Inteiros</small></span>
+            <input type="checkbox" id="video" name="video" role="switch">
+          </label>
+          <label class="switch">
+            <span class="ico" data-icon="document"></span>
+            <span class="what"><b>Arquivos</b><small>PDF, MOV, fotos como documento</small></span>
+            <input type="checkbox" id="docs" name="docs" role="switch">
+          </label>
+          <label class="switch">
+            <span class="ico" data-icon="transcribe"></span>
+            <span class="what"><b>Transcrever os áudios</b><small>Os áudios são enviados ao Groq</small></span>
+            <input type="checkbox" id="trExport" name="trExport" role="switch" aria-describedby="trNeedKey">
+          </label>
+          <div id="trConsent" class="hint-box" role="alertdialog" aria-labelledby="trConsentT" aria-describedby="trConsentD" hidden>
+            <b id="trConsentT">Enviar os áudios ao Groq?</b>
+            <p id="trConsentD">Para virar texto, cada áudio exportado será enviado aos servidores do Groq, uma empresa externa, com a sua chave. Isso inclui os áudios das outras pessoas da conversa.</p>
+            <div>
+              <button type="button" id="consentNo" class="link">Agora não</button>
+              <button type="button" id="consentYes" class="secondary">Concordo, transcrever</button>
+            </div>
+          </div>
+          <p class="note" id="trNeedKey" hidden>Para transcrever, salve a chave grátis do Groq na aba <button type="button" id="goTr" class="link small">Transcrição</button>.</p>
+        </section>
+
+        <section class="ways" aria-labelledby="ways-title">
+          <h2 id="ways-title">Outros jeitos de exportar</h2>
+          <ul>
+            <li><span class="ico" data-icon="down"></span><b>Daqui para baixo</b><p>No menu da mensagem</p></li>
+            <li><span class="ico" data-icon="day"></span><b>Um dia só</b><p>Passe o mouse em cima da data</p></li>
+            <li><span class="ico" data-icon="select"></span><b>Só algumas</b><p>Em Selecionar mensagens</p></li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- Transcrição -->
+      <section id="page-tr" class="page" role="tabpanel" aria-labelledby="tab-tr" hidden>
+        <section class="card first" aria-labelledby="tr-title">
+          <div class="card-head">
+            <h2 id="tr-title">Transcrição de áudios</h2>
+            <span id="trBadge" class="badge" hidden>Ligada</span>
+          </div>
+
+          <!-- Sem chave: só o campo -->
+          <div id="trSetup">
+            <p class="note">Põe um botão <b>Transcrever</b> embaixo de cada áudio, com o Whisper do <span translate="no">Groq</span> (grátis). Cada áudio que você transcrever é enviado ao Groq, uma empresa externa, com a sua chave.</p>
+            <div id="permBox" class="hint-box" hidden>
+              <b>Falta liberar o Groq</b>
+              <p>A chave está salva, mas o Chrome ainda não deixa a extensão falar com o Groq.</p>
+              <div><button type="button" id="grantPerm" class="secondary">Liberar o Groq</button></div>
+            </div>
+            <form id="keyForm" class="key-row">
+              <label class="sr-only" for="groqKey">Chave do Groq</label>
+              <input type="password" id="groqKey" name="groqKey" placeholder="Cole a chave gsk_…" autocomplete="off" spellcheck="false">
+              <button type="submit" id="saveKey" class="secondary">Salvar chave</button>
+            </form>
+            <div class="setup-links">
+              <button type="button" id="getKey" class="link small">Pegar uma chave grátis no Groq ↗</button>
+              <button type="button" id="cancelEdit" class="link small danger" hidden>Cancelar</button>
+            </div>
+          </div>
+
+          <!-- Com chave: cota -->
+          <div id="trReady" hidden>
+            <div class="meter">
+              <div class="meter-top"><span class="ico" data-icon="audio"></span><span>Áudios hoje</span><b id="reqText"></b></div>
+              <div class="bar" role="progressbar" aria-labelledby="reqLabel" id="reqBar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+              <span id="reqLabel" class="sr-only">Áudios transcritos hoje, em porcentagem do limite diário</span>
+            </div>
+            <div class="meter">
+              <div class="meter-top"><span class="ico" data-icon="yesterday"></span><span>Tempo de áudio hoje</span><b id="secText"></b></div>
+              <div class="bar" role="progressbar" aria-labelledby="secLabel" id="secBar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+              <span id="secLabel" class="sr-only">Tempo de áudio transcrito hoje, em porcentagem do limite diário</span>
+            </div>
+            <p class="month"><span class="ico" data-icon="week"></span><span>Este mês</span><b id="monthText"></b></p>
+            <p class="note" id="limitNote">O Groq é grátis até <b>2.000 áudios</b> ou <b>8 horas</b> de áudio por dia. Não tem limite por mês.</p>
+            <label class="lang"><span>Idioma dos áudios</span>
+              <select id="trLang" name="trLang">
+                <option value="auto">Descobrir sozinho</option>
+                <option value="pt">Português</option>
+                <option value="en">Inglês</option>
+                <option value="es">Espanhol</option>
+                <option value="fr">Francês</option>
+                <option value="it">Italiano</option>
+                <option value="de">Alemão</option>
+              </select>
+            </label>
+            <div class="key-saved">
+              <span>Chave <code id="keyTail" translate="no"></code></span>
+              <button type="button" id="changeKey" class="link small">Trocar</button>
+              <button type="button" id="removeKey" class="link small danger">Remover</button>
+            </div>
+          </div>
+
+          <p id="keyStatus" class="status" role="status" aria-live="polite"></p>
+        </section>
+        <p class="foot-note">Só o áudio que você transcrever sai do computador, direto para o <span translate="no">Groq</span>.</p>
+      </section>
+
+      <!-- Registro -->
+      <section id="page-log" class="page" role="tabpanel" aria-labelledby="tab-log" hidden>
+        <div class="log-head">
+          <label class="switch small"><span>Só erros</span><input type="checkbox" id="onlyErr" role="switch"></label>
+          <span id="logCount" class="log-count"></span>
+        </div>
+        <ol id="logList" class="log-list" aria-label="Últimos acontecimentos, do mais novo para o mais antigo"></ol>
+        <p id="logEmpty" class="note log-empty">Nada registrado ainda. Quando algo der errado (um áudio que não transcreve, uma exportação que para), o motivo aparece aqui.</p>
+        <div class="log-actions">
+          <button type="button" id="copyLog" class="secondary">Copiar registro</button>
+          <button type="button" id="clearLog" class="link small danger">Limpar</button>
+        </div>
+        <p id="logStatus" class="status" role="status" aria-live="polite"></p>
+        <p class="foot-note">Só etapas e motivos: nunca mensagens, transcrições, nomes de contatos ou de arquivos. Fica só neste navegador.</p>
+      </section>
+    </main>
+    <footer class="foot">
+      <span>Um projeto do <button type="button" class="link" data-url="https://tudoferramentas.com/zapdump">Tudo Ferramentas</button></span>
+      <button type="button" class="link" data-url="https://tudoferramentas.com/zapdump/privacidade">Privacidade</button>
+    </footer>
+    <script src="../src/icons.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

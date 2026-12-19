@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Zap Dump — exporte e transcreva conversas do WhatsApp",
+  "short_name": "Zap Dump",
+  "version": "1.0.0",
+  "description": "Exporta conversas do WhatsApp Web (texto, fotos, áudios, vídeos e arquivos) em ZIP pronto para IA e transcreve áudios.",
+  "homepage_url": "https://tudoferramentas.com/zapdump",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Zap Dump",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://api.groq.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "src/page-hook.js",
+        "src/page-media.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "src/log.js",
+        "src/vendor/gsap.min.js",
+        "src/icons.js",
+        "src/zip.js",
+        "src/extract.js",
+        "src/export.js",
+        "src/collect.js",
+        "src/fx.js",
+        "src/stage.js",
+        "src/ui.js",
+        "src/transcribe.js"
+      ],
+      "css": [
+        "src/styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
